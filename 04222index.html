@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Image Styling - Precision Layout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center; /* 改為置中對齊 */
+            align-items: center;
+            gap: 20px; /* 圖片間距 */
+            padding: 50px;
+            background-color: #fff;
+            margin: 0;
+        }
+
+        .image-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- 左圖：width 33% / height 300px / radius 18px --- */
+        .img-left-container {
+            width: 33%;
+        }
+        .img-left {
+            width: 100%;
+            height: 300px;
+            border-radius: 18px;
+            object-fit: cover; /* no distortion */
+        }
+
+        /* --- 中圖：150px x 150px 圓形 --- */
+        .img-center-container {
+            /* 中間固定尺寸 */
+            width: 150px; 
+        }
+        .img-center {
+            width: 150px;
+            height: 150px;
+            border-radius: 150px; /* 變圓形 */
+            border: 1px solid #333; /* 依照圖片紫色指示 border 150px */
+            object-fit: cover;
+        }
+
+        /* --- 右圖：width 33% / height 300px / distortion --- */
+        .img-right-container {
+            width: 33%;
+        }
+        .img-right {
+            width: 100%;
+            height: 300px;
+            object-fit: fill; /* distortion 變形效果 */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="image-wrapper img-left-container">
+        <img src="https://picsum.photos/id/1011/600/800" alt="Paris" class="img-left">
+    </div>
+
+    <div class="image-wrapper img-center-container">
+        <img src="https://picsum.photos/id/1015/600/800" alt="Mountain" class="img-center">
+    </div>
+
+    <div class="image-wrapper img-right-container">
+        <img src="https://picsum.photos/id/1011/600/800" alt="Paris Distortion" class="img-right">
+    </div>
+
+</body>
+</html>
